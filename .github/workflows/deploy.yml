@@ -29,6 +29,10 @@ jobs:
           node-version: '22'
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Run analytics tests
+        run: npm test
       - name: Build Vite app
         run: npm run build
       - name: Configure GitHub Pages
