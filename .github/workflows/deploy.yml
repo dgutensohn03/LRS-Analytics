@@ -41,8 +41,11 @@ jobs:
           npx playwright install --with-deps chromium webkit
       - name: Browser and visual regression gate
         run: |
-          npm run preview -- --port 4173 > /tmp/lrs-preview.log 2>&1 &
+          mkdir -p /tmp/lrs-site/LRS-Analytics
+          cp -a dist/. /tmp/lrs-site/LRS-Analytics/
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory /tmp/lrs-site > /tmp/lrs-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/LRS-Analytics/ > /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/LRS-Analytics/ > /dev/null
           node scripts/browser-audit.mjs
       - name: Upload browser screenshots
         if: always()

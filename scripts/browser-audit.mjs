@@ -8,7 +8,11 @@ for(const [engine,name,viewport] of [[chromium,'desktop',{width:1440,height:1000
  try{
   const page=await browser.newPage({viewport,acceptDownloads:true,reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base);
+  page.on('console',m=>{if(m.type()==='error')console.error(name,m.text())});
+  page.on('response',r=>{if(r.status()>=400)console.error(name,r.status(),r.url())});
+  try {
+   const response=await page.goto(base);
+   assert.ok(response?.ok(),'HTML response failed');
   await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
   const mobile=viewport.width<=750;
   const go=async(label,heading)=>{
@@ -55,5 +59,6 @@ for(const [engine,name,viewport] of [[chromium,'desktop',{width:1440,height:1000
   await go('Case Study','Making learning data understandable.');await capture('case-study');
   assert.deepEqual(errors,[],name+' uncaught page errors');
   console.log(name+' browser workflow passed');
+  }catch(e){await page.screenshot({path:'audit-results/'+name+'-failure.png',fullPage:true}).catch(()=>{});console.error(name,errors,await page.title());throw e;}
  }finally{await browser.close();}
 }
