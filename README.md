@@ -87,7 +87,7 @@ npm run build
 
 ## Verification
 
-The Pages workflow typechecks, runs Vitest, and builds the static application before publication. See [current Actions results](https://github.com/dgutensohn03/LRS-Analytics/actions). Unit tests do not replace a full browser/accessibility audit.
+The Pages workflow typechecks, runs Vitest, and builds the static application before publication. See [current Actions results](https://github.com/dgutensohn03/LRS-Analytics/actions). The pre-deployment browser gate exercises filtering, navigation, empty states, statement dialog keyboard/focus behavior, pagination and CSV downloads at desktop, tablet and mobile sizes. It captures screenshots and checks document overflow and uncaught page errors. These checks do not establish formal accessibility conformance.
 
 ## Scope and limitations
 
